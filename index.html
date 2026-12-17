@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakash Singh Portfolio</title>
+<meta name="description" content="Aakash Singh, product, CMF and interaction designer. M.Des, IIT Kanpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a designer's portfolio site, calm and exact like the printed PDF it grew from
+   IDEA   the PDF's project openers become full-bleed bands; each project reads as a page of chapters that move
+   PICTURE home: the Haath hood scene looping full-bleed behind the name; projects: their hero renders, films that play, products you turn by hand
+   COLOUR paper #f5f5f3 and ink #141414; one accent per project (copper, saddle tan, amber, terracotta); night #15131f for The Last Login, clay #f1ece5 for the pottery
+   TYPE   Inter Tight 700/800 for titles, IBM Plex Mono for text (the portfolio's own pair)
+   LAYOUT laptop: text beside picture in alternating bands, galleries in even grids; phone: everything stacks title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f3,#111110);--paper:light-dark(#ffffff,#171716);--ink:light-dark(#141414,#eceae5);--ink2:light-dark(#4a4a48,#c2c0ba);--mute:light-dark(#77776f,#96948d);--hair:light-dark(rgba(20,20,20,.13),rgba(255,255,255,.14));--stone:light-dark(#ecebe7,#1b1b19);--clay:light-dark(#f1ece5,#1c1814);--acc:#e2551b;--sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--mono);overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--sans);margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6.5vw,104px) max(5vw,16px)}
+.kicker{font-size:14px;color:var(--acc);margin-bottom:14px}
+.lead{margin-top:20px;color:var(--ink2);max-width:60ch}
+.lead b,.ink b{color:var(--ink);font-weight:500}
+.cap{margin-top:12px;font-size:13px;color:var(--mute)}
+.cap i{font-style:normal;color:var(--acc);margin-right:8px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.split.rev>.txt{order:2}
+.split.top{align-items:start}
+.grid{display:grid;gap:clamp(12px,1.6vw,22px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ph{border-radius:6px;overflow:hidden;background:var(--hair)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9}.r34{aspect-ratio:3/4}.r11{aspect-ratio:1}.r32{aspect-ratio:3/2}
+.white{background:var(--paper)}
+.stone{background:var(--stone)}
+.clay{background:var(--clay)}
+.dark{background:#0f0f0f;color:#efede8;--ink:#efede8;--ink2:#c7c5bf;--mute:#8f8d87;--hair:rgba(255,255,255,.14)}
+.night{background:#15131f;color:#efe9de;--ink:#efe9de;--ink2:#c3bcb0;--mute:#8a8399;--hair:rgba(255,255,255,.13)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--hair)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:14px}
+.nav a{text-decoration:none;color:var(--mute);padding:8px 0;border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+/* heroes */
+.hero{position:relative;min-height:min(88svh,860px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#0f0f0f}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0%,rgba(8,8,10,.05) 38%,rgba(8,8,10,.15) 62%,rgba(8,8,10,.78) 100%)}
+@media(max-width:760px),(orientation:portrait){.hero>img.hb{top:auto;height:150%}}   /* tall (portrait) hero: show the photo's lower two-thirds so the subject clears the title */
+.hero .in{position:relative;z-index:2;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1340px;width:100%;margin:0 auto}
+.hero .tag{display:inline-block;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(20,20,20,.28)}
+.mega{font-family:var(--sans);font-weight:800;letter-spacing:-.05em;line-height:.85;font-size:clamp(64px,13vw,210px);margin:18px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 40px;font-size:14px;align-items:flex-end;justify-content:space-between}
+.meta span{opacity:.75;display:block}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px 0 6px;border-radius:999px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:none;font-size:14px}
+.cta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:14px}
+.cta:hover i{filter:brightness(1.1)}
+.cta:focus-visible,.chip:focus-visible,.nav a:focus-visible,.card:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* home */
+.home-hero .mega{font-size:clamp(56px,10vw,150px)}
+.home-hero p{max-width:48ch;font-size:clamp(15px,1.4vw,18px);opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
+.card{display:block;text-decoration:none;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--hair);transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card .ph{border-radius:0;aspect-ratio:16/10}
+.card .c{padding:20px 22px 24px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.card .n{font-family:var(--sans);font-weight:300;font-size:34px;color:var(--mute);line-height:1;grid-row:span 2}
+.card h3{font-size:24px}
+.card .d{font-size:14px;color:var(--mute)}
+.about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--hair)}
+.about-grid h3{font-size:16px;margin-bottom:10px}
+.about-grid p{color:var(--ink2);font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.edu h3{font-size:22px}
+.edu p{color:var(--ink2);font-size:15px}
+.contact{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:28px;font-size:15px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--hair)}
+.contact a:hover{border-color:var(--acc)}
+/* project parts */
+.quote{font-family:var(--sans);font-weight:500;font-size:clamp(21px,2.2vw,28px);line-height:1.25;letter-spacing:-.015em}
+.quote+.who{margin-top:10px;font-size:13px;color:var(--mute)}
+.qlist>div{padding:26px 0;border-top:1px solid var(--hair)}
+.qlist>div:last-child{border-bottom:1px solid var(--hair)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:28px;margin-top:48px}
+.stat .v{font-family:var(--sans);font-weight:600;font-size:clamp(40px,4.6vw,60px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.stat .v small{font-size:.45em;color:var(--mute);font-weight:500;margin-left:3px}
+.stat p{margin-top:10px;font-size:14px;color:var(--mute)}
+.rows>div{display:grid;grid-template-columns:3.2em 1fr;gap:6px 12px;padding:18px 0;border-top:1px solid var(--hair)}
+.rows>div:last-child{border-bottom:1px solid var(--hair)}
+.rows .k{color:var(--acc);font-size:14px;padding-top:3px}
+.rows p{font-size:15px;color:var(--ink2);margin-top:4px}
+.bars{margin-top:14px}
+.bars>div{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr) 3.5em;gap:14px;align-items:center;margin:11px 0;font-size:14px}
+.bars .t{height:10px;background:var(--hair);border-radius:1px;position:relative}
+.bars .t b{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:1px}
+.bars .v{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bars .today b{background:#9a9a95}
+.label{font-size:13px;color:var(--mute);margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:30px 0 0;padding-top:22px;border-top:1px solid var(--hair)}
+.facts .role{grid-column:1/-1}
+.facts dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.facts dd{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pugh{display:block;margin-top:clamp(36px,4vw,56px);border-radius:6px;overflow:hidden;border:1px solid var(--hair);background:#fff}
+.pugh img{width:100%;height:auto}
+.wrapup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:22px}
+.wrapup>div{padding-top:18px;border-top:1px solid var(--hair)}
+.wrapup .todo{margin-top:12px;padding:22px 18px;border:1px dashed var(--hair);border-radius:6px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.wrapup{grid-template-columns:1fr}}
+.sw{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2)}
+.sw i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.plate{background:#ecebe7;border-radius:8px;overflow:hidden}
+.plate.w{background:#fff}
+.parts{display:none;margin-top:18px;columns:2;column-gap:24px;font-size:14px}
+.parts div{break-inside:avoid;margin-bottom:10px}
+.parts b{display:block;font-weight:500;color:var(--ink)}
+.parts span{color:var(--mute);font-size:13px}
+.views{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,26px);overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.views figure{margin:0;flex:none;scroll-snap-align:start;text-align:center;font-size:13px;color:var(--mute)}
+.views img{height:auto;margin:0 auto 10px}
+.cw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;text-align:center}
+.cw img{width:100%;aspect-ratio:268/400;object-fit:contain}
+.cw .n{font-size:13px;color:var(--mute);margin-top:10px}
+.cw .t{font-family:var(--sans);font-weight:600;font-size:17px}
+.cw .fin .n{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.steps img{width:100%;aspect-ratio:745/853;object-fit:contain}
+.steps h3{font-size:17px;margin-top:8px}
+.steps h3 span{color:var(--acc);font-family:var(--mono);font-size:13px;margin-right:8px}
+.steps p{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.next a{display:block;text-decoration:none;padding:26px;border-radius:8px;border:1px solid var(--hair);background:var(--paper)}
+.next a:hover{border-color:var(--acc)}
+.next span{display:block;font-size:13px;color:var(--mute)}
+.next b{font-family:var(--sans);font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;font-weight:700}
+.next a:last-child{text-align:right}
+/* film */
+.film{margin:0}
+.screen{position:relative;background:#000;border-radius:6px;overflow:hidden}
+.screen video{width:100%;height:100%;object-fit:contain;background:#000}
+.badge{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:rgba(10,10,12,.68);font-size:13px;color:#eee;pointer-events:none}
+.sound{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px 0 5px;border-radius:999px;border:0;background:rgba(10,10,12,.72);color:#fff;cursor:pointer;font-size:14px}
+.sound i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal}
+.sound:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.film.on .badge,.film.on .sound{display:none}
+.film.right .badge,.film.right .sound{left:auto;right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);background:transparent;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--acc)}
+.chip b{color:var(--acc);font-weight:500;margin-right:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);background:transparent;cursor:pointer;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:480px){.tab{padding:0 12px}.tab .len{display:none}}
+.stills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.stills button{all:unset;cursor:pointer;display:block}
+.stills button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.stills span{display:block;font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
+.stills span b{color:var(--acc);font-weight:500;margin-right:6px}
+@media(min-width:901px){.stills.s6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* spin */
+.spin{position:relative;border-radius:8px;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none;background:#d0d0cf}
+.spin.drag{cursor:grabbing}
+.spin canvas{position:absolute;inset:0;width:100%;height:100%}
+.spin:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+.spin .hint{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.78);font-size:13px;color:#141414;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.spin .hint span+span::before{content:'· '}
+.spin .load{position:absolute;inset:auto 0 0 0;padding:12px 16px;font-size:13px;color:#3a3a38;background:rgba(255,255,255,.5)}
+/* the Tilt slider sits beside the viewer, on the page, styled like the Angle dial (.dial) */
+.spinbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+/* 2026-12-12 (user: "the horizontal toggle should be below the model"): the Angle dial sits under the viewer, as wide as the model */
+.spinbox>.dial{grid-column:1;width:100%;margin:10px auto 0}
+.bare-dials .spinbox>.dial{margin-top:10px}
+.vdial{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px;font-size:13px;line-height:1.3}
+.vdial b{font-weight:inherit}
+.vdial .tr{position:relative;flex:1;width:100%;touch-action:none;cursor:pointer}
+.vdial input{position:absolute;left:50%;top:50%;margin:0;translate:-50% -50%;rotate:-90deg;pointer-events:none}
+.vdial output{font-variant-numeric:tabular-nums;font-size:15px}
+@media(max-width:600px){.spinbox .spin .hint{width:max-content;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:12px;padding:7px 12px}.spinbox .spin .hint span+span::before{content:none}}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5ch;gap:14px;align-items:center;font-size:13px;margin-top:14px}
+.dial output{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+/* bare-dials (2026-12-06): the Angle/Tilt words are hidden, the Tilt readout too, and the angle readout rides just above
+   the Angle thumb (--p, 0..1, set by the turntable script). To bring the old layout back, take the bare-dials class off
+   <body>. The words stay for screen readers (the Angle slider is named by its label). */
+.bare-dials .dial{grid-template-columns:minmax(0,1fr);position:relative;margin-top:26px}
+.bare-dials .dial>span,.bare-dials .vdial>b{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bare-dials .dial output{position:absolute;left:calc(11px + (100% - 22px) * var(--p,0));bottom:calc(50% + 13px);translate:-50% 0;font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:none}
+.bare-dials .vdial output{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--hair)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--hair)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.foot{padding:44px max(5vw,16px);border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.foot a{text-decoration:none;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:900px){.cw{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stills{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev>.txt{order:0}.cards,.g2,.edu,.next{grid-template-columns:minmax(0,1fr)}.g3,.about-grid{grid-template-columns:minmax(0,1fr)}.next a:last-child{text-align:left}.parts{display:block}.hero{min-height:72svh}.stills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar .wrap{padding-bottom:4px}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:20px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}}
+@media(max-width:480px){.cw,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.parts{columns:1}.bars>div{grid-template-columns:minmax(6em,8em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+.steps.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps.s5 img{height:auto;aspect-ratio:978/600;object-fit:cover;border-radius:6px;background:#ecebe7}
+@media(max-width:900px){.steps.s5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.steps.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* hover-grow (2026-12-12, user: "when the pointer goes over any of the selectable icons make the icons increase their size subtly").
+   Mouse/trackpad only, so a tap on a phone doesn't leave an item enlarged; no animation under reduced motion. */
+.cta i,.sound i,.stills img,.tab,.chip,.next a,.pugh{transition:transform .2s ease}
+input[type=range]::-webkit-slider-thumb{transition:transform .2s ease}
+input[type=range]::-moz-range-thumb{transition:transform .2s ease}
+@media(hover:hover) and (pointer:fine){
+.cta:hover i,.sound:hover i{transform:scale(1.12)}
+.stills button:hover img{transform:scale(1.05)}
+.tab:hover,.chip:hover{transform:scale(1.05)}
+.card:hover{transform:translateY(-3px) scale(1.02)}
+.next a:hover{transform:scale(1.02)}
+.pugh:hover{transform:scale(1.015)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18)}
+input[type=range]:hover::-moz-range-thumb{transform:scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce){.cta i,.sound i,.stills img,.tab,.chip,.next a,.pugh{transition:none}input[type=range]::-webkit-slider-thumb{transition:none}}
+</style>
+</head>
+<body class="bare-dials">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#home">Aakash Singh</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Work</a>
+      <a href="#haath" data-nav="haath">Haath</a>
+      <a href="#vapomasc" data-nav="vapomasc">VapoMasc</a>
+      <a href="#the-last-login" data-nav="the-last-login">The Last Login</a>
+      <a href="#black-pottery" data-nav="black-pottery">Black Pottery</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================================================== HOME -->
+<main data-view="home">
+  <section class="hero home-hero" style="--acc:#e2551b">
+    <video id="home-loop" src="assets/video/home-loop.mp4" poster="assets/img/home-loop-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Haath: the NETRA hood watching every pot, from the Haath film"></video>
+    <div class="in">
+      <span class="tag">Product · CMF · Interaction design</span>
+      <h1 class="mega">Aakash Singh</h1>
+      <div class="meta">
+        <p>I design products from the field up: kitchens, workshops and play spaces first, then form, mechanism, material and motion. M.Des, IIT Kanpur.</p>
+        <a class="cta" href="#haath-film"><i aria-hidden="true">▶</i>Watch the Haath film · 1:49</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sec-work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="cards">
+        <a class="card" href="#haath" style="--acc:#b4653f"><div class="ph"><img src="assets/img/s_kitchen_smoked.webp" alt="Haath hob in smoked glass and rose copper, with its stirring arm, in a kitchen" loading="lazy"></div><div class="c"><span class="n">01</span><h3>Haath</h3><span class="d">Robotic-stirrer hob + NETRA sensing hood · Product design</span></div></a>
+        <a class="card" href="#vapomasc" style="--acc:#c2611f"><div class="ph" style="background:#000"><img src="assets/img/m_src_front_black.webp" alt="VapoMasc vaporizer with saddle-tan leather top" loading="lazy" style="object-fit:contain"></div><div class="c"><span class="n">02</span><h3>VapoMasc</h3><span class="d">Mosquito vaporizer, attribute: masculine · Product aesthetics</span></div></a>
+        <a class="card" href="#the-last-login" style="--acc:#e8a23a"><div class="ph"><img src="assets/img/l_card_booth.webp" alt="The Last Login booth at HMI Horizon: the CRT showing the title screen, posters and desk lamp" loading="lazy"></div><div class="c"><span class="n">03</span><h3>The Last Login</h3><span class="d">Eye-tracking narrative game · Human–machine interaction</span></div></a>
+        <a class="card" href="#black-pottery" style="--acc:#a8432a"><div class="ph"><img src="assets/img/a_pottery_ganesha.webp" alt="Black pottery Ganesha with silver inlay" loading="lazy"></div><div class="c"><span class="n">04</span><h3>Black Pottery Azamgarh</h3><span class="d">Workstation, amalgam mixer + carving tools · Ergonomics</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="sec-about">
+    <div class="wrap">
+      <div class="split top">
+        <div class="txt">
+          <h2>Hi, I’m Aakash.</h2>
+        </div>
+        <div>
+          <p class="ink" style="font-size:17px">I design products from the field up. I start with the people who will use them, in their kitchens, workshops and play spaces, and carry what I learn through form, mechanism, material and motion.</p>
+          <p class="lead">My work moves between hard product and interaction, where the interface is sometimes nothing more than where you look. I build my own CAD, renders and films, because a concept convinces only when you can see it work.</p>
+          <div class="contact">
+            <a href="mailto:aakash092003@gmail.com">aakash092003@gmail.com</a>
+            <a href="https://www.behance.net/aakashsingh146">behance.net/aakashsingh146</a>
+          </div>
+        </div>
+      </div>
+      <div class="edu">
+        <div><p class="kicker" style="color:var(--mute)">July 2026 – current · Kanpur, Uttar Pradesh</p><h3>Indian Institute of Technology Kanpur</h3><p>Department of Design</p><p>Master of Design (M.Des)</p></div>
+        <div><p class="kicker" style="color:var(--mute)">Nov 2022 – May 2026 · Mumbai, Maharashtra</p><h3>Veermata Jijabai Technological Institute</h3><p>Mechanical Engineering</p><p>Bachelor of Technology (B.Tech)</p></div>
+      </div>
+      <div class="about-grid">
+        <div><h3>Software</h3><p>Rhino 8 · Blender<br>Fusion 360 · Unity 6<br>Figma · Photoshop</p></div>
+        <div><h3>Skills</h3><p>Field research &amp; interviews<br>Sketching &amp; foam models<br>CAD &amp; mechanism design<br>CMF · rendering</p></div>
+        <div><h3>Also</h3><p>Ergonomic assessment (RULA · REBA · Pugh)<br>Gaze interaction<br>3D printing</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================================================== HAATH -->
+<main data-view="haath" hidden style="--acc:#b4653f">
+  <section class="hero">
+    <img src="assets/img/s_kitchen_smoked.webp" alt="Haath hob in smoked glass and rose copper in a kitchen, stirring arm deployed">
+    <div class="in">
+      <span class="tag">Robotic-stirrer hob + sensing hood</span>
+      <h1 class="mega">HAATH</h1>
+      <div class="meta"><p><span>01 · Product design studio</span>Rhino · Blender</p><a class="cta" href="#haath-film"><i aria-hidden="true">▶</i>Watch the film · 1:49</a></div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">The brief</p>
+        <h2>Haath lends a hand. NETRA keeps an eye.</h2>
+        <p class="lead"><b>Haath</b> (Hindi for “hand”) is a hybrid glass-top hob: three lift-off gas burners, two induction zones and a cast-iron tawa, with a robotic stirrer that folds away behind them.</p>
+        <p class="lead"><b>NETRA</b> (Sanskrit for “eye”) is the hood above it. RGB-D and thermal cameras, a flame sensor for each burner and a smoke, gas and steam sensor let it spot an empty kadai overheating or milk rising to the rim. It sounds an alert, sends it to the phone and cuts the gas at 312 °C, and its fan speeds up with the smoke.</p>
+        <p class="lead">Together they take over the tedious and risky parts of Indian cooking. The flame stays in the cook’s hands.</p>
+        <dl class="facts"><div class="role"><dt>My role</dt><dd>User interviews, concept ideation and the final renders</dd></div><div><dt>Team</dt><dd>4 members</dd></div><div><dt>Duration</dt><dd>Aug 2026 – ongoing (4 months)</dd></div><div><dt>Stage</dt><dd>Concept</dd></div></dl>
+      </div>
+      <figure style="margin:0"><div class="ph r43"><img src="assets/img/s_kitchen_smoked.webp" alt="Haath in smoked glass and rose copper" loading="lazy"></div><figcaption class="cap"><i>01</i>Haath in smoked glass and rose copper, with the stirring arm deployed</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band dark" id="haath-film" style="--acc:#d0794c">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:28px">
+        <div class="txt"><p class="kicker">Film</p><h2>The whole story in 1:49.</h2></div>
+        <p class="lead" style="margin:0">Rendered in Blender: the arm slid along its rail and guided by hand, a stir cycle set on the phone, the burner sensed and lit, and NETRA catching an overheating kadai and a boil-over.</p>
+      </div>
+      <figure class="film" data-len="1:49">
+        <div class="screen r169"><video src="assets/video/haath-film-v2.mp4" poster="assets/img/s_long066.webp" muted loop playsinline preload="metadata"></video><span class="badge">Muted preview</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play with sound · 1:49</span></button></div>
+        <div class="stills s6">
+          <button type="button" data-t="2"><img src="assets/img/s_long002.webp" alt="" loading="lazy"><span><b>00:02</b>The kitchen</span></button>
+          <button type="button" data-t="4"><img src="assets/img/s_long006.webp" alt="" loading="lazy"><span><b>00:04</b>Slid along the rail</span></button>
+          <button type="button" data-t="12"><img src="assets/img/s_long009.webp" alt="" loading="lazy"><span><b>00:12</b>The arm folds away</span></button>
+          <button type="button" data-t="30"><img src="assets/img/s_long027.webp" alt="" loading="lazy"><span><b>00:30</b>Guided by hand</span></button>
+          <button type="button" data-t="58"><img src="assets/img/s_long055.webp" alt="" loading="lazy"><span><b>00:58</b>Burner sensed, gas on</span></button>
+          <button type="button" data-t="99"><img src="assets/img/s_long096.webp" alt="" loading="lazy"><span><b>01:39</b>Milk boil-over caught</span></button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split top">
+        <div class="txt">
+          <p class="kicker">Research · “Flame On” depth interviews</p>
+          <h2>Five kitchens. One recurring fear: the flame you can’t see.</h2>
+          <p class="lead">Interviews with five home cooks, aged 32–39, walked through a real cooking day: planning, lighting the stove, multitasking, serving and cleaning.</p>
+        </div>
+        <div class="qlist">
+          <div><p class="quote">“Tea spills on one burner; while cleaning I forget the other, and the gas keeps running.”</p><p class="who">Interviewee, 38</p></div>
+          <div><p class="quote">“Gas stoves are very cheaply made… cleaning the burner is a very big hassle.”</p><p class="who">Interviewee, 38</p></div>
+          <div><p class="quote">“Ever since then, I’m kind of scared of gas.”</p><p class="who">Interviewee, 39 · after a stove fire</p></div>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:44px">
+        <div><p class="label" style="margin:0">Insight 01</p><p class="ink" style="margin-top:6px">The flame must be readable from where you stand.</p></div>
+        <div><p class="label" style="margin:0">Insight 02</p><p class="ink" style="margin-top:6px">Spills and cleaning are daily friction.</p></div>
+        <div><p class="label" style="margin:0">Insight 03</p><p class="ink" style="margin-top:6px">Help must never take control away.</p></div>
+      </div>
+      <div class="split" style="margin-top:64px">
+        <div class="txt"><p class="kicker">Answer to insight 01</p><h3 style="font-size:28px">An LED ring that shows the flame.</h3><p class="lead">A ring of LEDs under the glass circles each burner and reads the flame from across the kitchen: red for a high flame, amber for medium, green for low. A forgotten burner shows at a glance, and when a cooking timer ends the ring drops to green as the flame is lowered to a simmer.</p></div>
+        <div class="grid g3">
+          <figure style="margin:0"><div class="ph r32"><img src="assets/img/s_led_red.webp" alt="Red LED ring, high flame" loading="lazy"></div><figcaption class="sw" style="margin-top:10px"><i style="background:#e0453a;width:14px;height:14px;border:0"></i>Red · high flame</figcaption></figure>
+          <figure style="margin:0"><div class="ph r32"><img src="assets/img/s_led_amber.webp" alt="Amber LED ring, medium flame" loading="lazy"></div><figcaption class="sw" style="margin-top:10px"><i style="background:#e6b422;width:14px;height:14px;border:0"></i>Amber · medium</figcaption></figure>
+          <figure style="margin:0"><div class="ph r32"><img src="assets/img/s_led_green.webp" alt="Green LED ring, low flame" loading="lazy"></div><figcaption class="sw" style="margin-top:10px"><i style="background:#3fbf5a;width:14px;height:14px;border:0"></i>Green · low flame</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band stone" id="haath-arm">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <p class="kicker">Stirring arm</p>
+          <h2>A hand that folds away.</h2>
+          <p class="lead">The arm lives in a trough along the back of the hob, on a rail: slide it by hand to park it behind any burner. Lid up, it rises, unfolds and reaches any of the six cooking zones: three burners, two induction zones and the tawa. It can also be guided into the pot by hand, and the stir cycle is set on the phone. Done, it folds flat and the lid closes over it.</p>
+          <p class="lead">A crank on the stirrer motor sweeps the scraper paddle round the pot. Its hinged blades follow the curve of the pot floor, so the base gets scraped, not just the middle stirred. Open, the blades span 17&nbsp;cm, too wide to stow under the lid, so they fold flat against the paddle, closing it to about 3&nbsp;cm. They stay folded while the arm rises and unfolds, and open only once the paddle is over the pot.</p>
+        </div>
+        <figure style="margin:0"><div class="ph" style="aspect-ratio:16/10"><img src="assets/img/r_arm_hero.webp" alt="The stirring arm lowered into a pot on the Haath hob, with the pot shown cut away" loading="lazy" width="1600" height="1000"></div><figcaption class="cap"><i>02</i>Lowered into the pot (cut away): the hinged blades follow its floor</figcaption></figure>
+      </div>
+      <p class="label" style="margin-top:48px">Deploy sequence · from the rear trough to the pot</p>
+      <div class="steps s5" style="margin-top:16px">
+        <div><img src="assets/img/r_arm_seq1.webp" alt="" loading="lazy" width="978" height="600"><h3><span>01</span>Stowed</h3><p>Folded flat in the rear trough, lid closed.</p></div>
+        <div><img src="assets/img/r_arm_seq2b.webp" alt="" loading="lazy" width="978" height="600"><h3><span>02</span>Lid up, turret rises</h3><p>The lid opens into a backsplash; the column lifts the arm.</p></div>
+        <div><img src="assets/img/r_arm_seq3b.webp" alt="" loading="lazy" width="978" height="600"><h3><span>03</span>Unfolds</h3><p>Shoulder and elbow open out of the trough.</p></div>
+        <div><img src="assets/img/r_arm_seq4.webp" alt="" loading="lazy" width="978" height="600"><h3><span>04</span>Over the pot</h3><p>It slides along the rail, turns, telescopes out, and the blades unfold.</p></div>
+        <div><img src="assets/img/r_arm_seq5.webp" alt="" loading="lazy" width="978" height="600"><h3><span>05</span>Lowers in, stirs</h3><p>The paddle drops into the pot and runs the stir cycle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band stone" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Stirring arm, exploded</p>
+      <h2>Every joint, laid out.</h2>
+      <p class="lead">It rides a rail in the trough behind the hob. The column lifts it, the base turns, the shoulder motors swing the links and the telescope sets the reach.</p>
+      <div class="plate" style="margin-top:28px"><img src="assets/fig/arm.webp" alt="Exploded view of the stirring arm with labelled parts" loading="lazy"></div>
+      <div class="parts"><div><b>Telescopic upper link</b><span>aluminium tubes, 16–34 cm</span></div><div><b>Elbow</b><span>axle + timing pulleys</span></div><div><b>Lower link</b><span>twin slotted plates, 30 cm</span></div><div><b>Shoulder motors ×2</b><span>steppers, 1:10 planetary gearheads</span></div><div><b>Turret base + yaw bearing</b><span>turns the arm · status LED</span></div><div><b>Lift column</b><span>raises the turret out of the trough</span></div><div><b>Carriage</b><span>rides the rail in the rear trough</span></div><div><b>Wrist motor</b><span>tilts the head</span></div><div><b>Wrist</b><span>fork, axle + end plate</span></div><div><b>Stirrer motor</b><span>stepper + 1:10 planetary gearhead</span></div><div><b>Crank + shaft</b><span>sweeps the paddle round the pot</span></div><div><b>Scraper paddle</b><span>hangs from the crank</span></div><div><b>Hinged scraper blades</b><span>follow the pot floor</span></div></div>
+    </div>
+  </section>
+
+  <section class="band stone" style="padding-top:0">
+    <div class="wrap split rev">
+      <div class="txt">
+        <p class="kicker">The burner</p>
+        <h2>Burners that lift off. A wall that rises.</h2>
+        <p class="lead">Each burner is a single puck that lifts out for cleaning. Once it clicks onto its magnetic seat, a thin wall rises round the port, so a boil-over stays on the burner instead of running under the glass.</p>
+        <figure style="margin:28px 0 0"><div class="ph r169"><img src="assets/img/x_section.webp" alt="Section through the burner" loading="lazy"></div><figcaption class="cap"><i>03</i>Section: the raised wall seals the chamber round the port</figcaption></figure>
+      </div>
+      <div>
+        <div class="plate"><img src="assets/fig/burner.webp" alt="Exploded view of the Haath burner with labelled parts" loading="lazy"></div>
+        <div class="parts"><div><b>Pan-support tabs</b></div><div><b>Centre cap</b><span>black enamel</span></div><div><b>Flame crown</b><span>inward ports</span></div><div><b>Burner body</b><span>mixing chamber + venturi</span></div><div><b>Heat collar</b><span>steel</span></div><div><b>Thermocouple + igniter</b><span>flame-failure sensing</span></div><div><b>Silicone gasket</b><span>the wall seals on it</span></div><div><b>Spill-guard wall</b><span>rises once seated</span></div><div><b>Fixed port on glass</b><span>self-sealing valve</span></div><div><b>Magnetic seat ring</b><span>clicks the burner in</span></div><div><b>LED dot ring</b><span>flame level, under glass</span></div><div><b>Motorised gas valve</b><span>stepper-driven</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band stone" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Architecture</p>
+      <h2>Everything under one sheet of glass.</h2>
+      <div class="plate" style="margin-top:28px"><img src="assets/fig/architecture.webp" alt="Exploded view of the Haath hob with labelled parts" loading="lazy"></div>
+      <div class="parts"><div><b>Cast-iron tawa</b><span>sits on the tawa zone</span></div><div><b>Burner pucks ×3</b><span>lift off completely</span></div><div><b>Smoked glass top</b><span>dotted rings, display windows</span></div><div><b>Rose-copper edge trim</b><span>with an amber edge light</span></div><div><b>LED flame rings ×3</b><span>red · amber · green</span></div><div><b>Burner ports ×3</b><span>self-sealing, magnetic seat</span></div><div><b>Induction coils ×2</b><span>copper litz on ferrite</span></div><div><b>Control board</b><span>talks to the hood and phone</span></div><div><b>Stirring arm</b><span>folds into the rear housing</span></div><div><b>Haptic knobs ×3</b><span>rose-copper collar, encoder</span></div><div><b>Tawa-zone coil</b><span>full-length oval</span></div><div><b>Load cells ×3</b><span>weigh each pot</span></div><div><b>Gas manifold</b><span>3 motorised valves</span></div></div>
+    </div>
+  </section>
+
+  <section class="band stone" style="padding-top:0">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">NETRA hood</p>
+        <h2>A hood that watches the pots.</h2>
+        <p class="lead">NETRA (“eye”) sees an empty kadai overheating or milk about to boil over. It sounds an alert, sends it to the phone, and cuts the gas at 312 °C.</p>
+        <figure style="margin:28px 0 0"><div class="ph r169"><img src="assets/img/s_long084.webp" alt="Thermal camera view: the kadai passes 300 degrees" loading="lazy"></div><figcaption class="cap"><i>04</i>Thermal camera: the kadai passes 300 °C</figcaption></figure>
+      </div>
+      <div>
+        <div class="plate"><img src="assets/fig/netra.webp" alt="Exploded view of the NETRA hood with labelled parts" loading="lazy"></div>
+        <div class="parts"><div><b>Exhaust fan</b><span>speed follows smoke and steam</span></div><div><b>Control board</b><span>AI processor + Wi-Fi to the hob</span></div><div><b>Smoked-glass shell</b><span>rose-copper trim</span></div><div><b>Depth (ToF) sensors</b><span>track foam and pot rims</span></div><div><b>Smoke / gas / steam</b><span>in the air intake</span></div><div><b>Speaker</b><span>tone + spoken alerts</span></div><div><b>Eye module</b><span>RGB-D + thermal cameras</span></div><div><b>Flame sensors ×3</b><span>UV / IR, one per burner</span></div><div><b>Mic array</b></div><div><b>LED task lights</b><span>and amber edge light</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <p class="kicker">CMF</p>
+      <h2>One kitchen, two finishes.</h2>
+      <div class="grid g2" style="margin-top:28px">
+        <figure style="margin:0"><div class="ph r43"><img src="assets/img/s_kitchen_smoked.webp" alt="Haath in smoked black glass and rose copper" loading="lazy"></div><figcaption style="display:flex;gap:24px;margin-top:14px;flex-wrap:wrap"><span class="sw"><i style="background:#1b1d20"></i>Smoked black glass</span><span class="sw"><i style="background:linear-gradient(135deg,#e7b59b,#b56f52)"></i>Rose copper</span></figcaption></figure>
+        <figure style="margin:0"><div class="ph r43"><img src="assets/img/s_kitchen_oak_user.webp" alt="Haath in warm oak and taupe" loading="lazy"></div><figcaption style="display:flex;gap:24px;margin-top:14px;flex-wrap:wrap"><span class="sw"><i style="background:linear-gradient(135deg,#caa27a,#9b7350)"></i>Warm oak</span><span class="sw"><i style="background:#8c8178"></i>Taupe</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">360° view</p>
+        <h2>Turn the hob.</h2>
+        <p class="lead">Rendered in Blender all the way round, and from level with the worktop up to straight above. Drag or swipe sideways to turn it, and up or down to look down on it, or use the Tilt slider. Left alone, it turns slowly on its own.</p>
+      </div>
+      <div class="spinbox"><div class="spin" data-base="assets/spin/haath2/" data-grid="72" data-per="9" data-cols="3" data-tilts="0,15,30,45,60,75,90" data-row="2" data-a0="0" data-dial="haath-ang" data-vdial="haath-tilt" tabindex="0" role="img" aria-label="Haath hob, turnable view. Left and right arrow keys turn it; up and down arrow keys tilt it." style="aspect-ratio:4/3;max-height:80svh;margin-inline:auto;width:100%;background:#e9e9e8"><canvas></canvas><div class="hint">⟷ Drag to turn</div><div class="load">Loading the turntable…</div></div><div class="vdial"><b>Tilt</b><div class="tr"><input id="haath-tilt" type="range" min="0" max="90" step="15" value="30" aria-label="Tilt, from level with the worktop (0°) to straight above (90°)"></div><output for="haath-tilt">30°</output></div><label class="dial" for="haath-ang" style="max-width:calc(80svh * 4 / 3)"><span>Angle</span><input id="haath-ang" type="range" min="0" max="355" step="5" value="0"><output for="haath-ang">0°</output></label></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" data-todo="wrap-up">
+    <div class="wrap">
+      <p class="kicker">Wrap-up</p>
+      <div class="wrapup">
+        <div><h3>Outcome</h3><p class="todo">To be added</p></div>
+        <div><h3>Next steps</h3><p class="todo">To be added</p></div>
+        <div><h3>What I learned</h3><p class="todo">To be added</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0"><div class="wrap next"><a href="#black-pottery"><span>Previous</span><b>Black Pottery Azamgarh</b></a><a href="#vapomasc"><span>Next</span><b>VapoMasc</b></a></div></section>
+</main>
+
+<!-- ======================================================== VAPOMASC -->
+<main data-view="vapomasc" hidden style="--acc:#c2611f">
+  <section class="hero" style="align-items:center;text-align:center">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#2a2622 0%,#0f0f0f 62%)"></div>
+    <div class="in" style="display:grid;justify-items:center">
+      <span class="tag">Mosquito vaporizer · attribute: masculine</span>
+      <h1 class="mega" style="margin:18px 0 0">VAPOMASC</h1>
+      <img src="assets/img/m_hero_v5.webp" alt="VapoMasc: leather top with the X vent, chrome chamfer band, leather plug strap and chrome pins" style="width:min(540px,74vw);margin-top:-1.5%;position:relative">
+      <div class="meta" style="width:100%;margin-top:18px"><p style="text-align:left"><span>02 · Product aesthetics</span>Rhino · Fusion 360 · Blender</p><a class="cta" href="#vapomasc-film"><i aria-hidden="true">▶</i>Watch the film · 0:50</a></div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">The brief</p>
+        <h2>Masculine, without the clichés.</h2>
+        <p class="lead">The Product Aesthetics brief: redesign an everyday plug-in product to express one attribute. Mine was <b>masculine</b>, read through classic motorcycles and riding gear and translated into stance, material and detail rather than decoration.</p>
+        <div class="rows" style="margin-top:28px"><div><span class="k">A</span><span><h3>Attribute</h3><p>Masculine</p></span></div><div><span class="k">T</span><span><h3>CMF theme</h3><p>Classic motorcycle &amp; riding gear</p></span></div><div><span class="k">P</span><span><h3>Product</h3><p>Plug-in liquid mosquito vaporizer</p></span></div></div>
+        <dl class="facts" style="border-top:0;padding-top:0"><div class="role"><dt>My role</dt><dd>Everything, from sketches and foam models to CAD, CMF and the film</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Duration</dt><dd>Aug – Nov 2026 (4 months)</dd></div><div><dt>Stage</dt><dd>3D printed</dd></div></dl>
+      </div>
+      <div class="ph r43" style="background:#000"><img src="assets/img/m_src_front_black.webp" alt="VapoMasc front view on black" loading="lazy" style="object-fit:contain"></div>
+    </div>
+  </section>
+
+  <section class="band" style="background:linear-gradient(180deg,#d6d6d5,#c6c6c5);color:#141414;--ink:#141414;--ink2:#3a3a38;--mute:#5f5f5b;--hair:rgba(20,20,20,.18);--bg:#d0d0cf">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">360° view</p>
+        <h2>Turn it in your hand.</h2>
+        <p class="lead">The final saddle-tan colourway, rendered in Blender all the way round and from straight below to straight above. Drag or swipe sideways to turn it, and up or down to look from above or below, or use the Tilt slider. Left alone, it turns slowly on its own.</p>
+      </div>
+      <div class="spinbox"><div class="spin" data-base="assets/spin/vm5/" data-grid="72" data-per="9" data-cols="3" data-tilts="-90,-75,-60,-45,-30,-15,0,15,30,45,60,75,90" data-row="8" data-a0="69" data-dial="vm-ang" data-vdial="vm-tilt" tabindex="0" role="img" aria-label="VapoMasc, turnable view. Left and right arrow keys turn it; up and down arrow keys tilt it." style="aspect-ratio:1/1;max-height:80svh;margin-inline:auto;width:100%;background:radial-gradient(circle at 50% 44%,#e7e7e6 0%,#d2d2d1 58%,#c6c6c5 100%)"><canvas></canvas><div class="hint">⟷ Drag to turn</div><div class="load">Loading the turntable…</div></div><div class="vdial"><b>Tilt</b><div class="tr"><input id="vm-tilt" type="range" min="-90" max="90" step="15" value="30" aria-label="Tilt, from straight below (−90°) to straight above (90°)"></div><output for="vm-tilt">30°</output></div><label class="dial" for="vm-ang" style="max-width:80svh"><span>Angle</span><input id="vm-ang" type="range" min="0" max="355" step="5" value="0"><output for="vm-ang">0°</output></label></div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="split" style="align-items:end"><div class="txt"><p class="kicker">Inspiration</p><h2>Three references: heavy, blunt, sharp.</h2></div><p class="lead" style="margin:0">Each reference gave one rule for the form: upright faceted walls, a broad squared-off front, and one crisp chamfered edge.</p></div>
+      <div class="grid g3" style="margin-top:32px">
+        <figure style="margin:0"><div class="ph r11"><img src="assets/img/m_in_cliff_clean.webp" alt="Granite cliff" loading="lazy"></div><h3 style="margin-top:14px"><span style="color:var(--acc);font-family:var(--mono);font-size:13px;margin-right:10px">01</span>Granite cliff</h3><p class="cap" style="margin-top:4px">Sheer vertical faces split by deep ridges.</p></figure>
+        <figure style="margin:0"><div class="ph r11"><img src="assets/img/m_in_gaur_clean.webp" alt="Gaur" loading="lazy"></div><h3 style="margin-top:14px"><span style="color:var(--acc);font-family:var(--mono);font-size:13px;margin-right:10px">02</span>Gaur muzzle</h3><p class="cap" style="margin-top:4px">A broad, blunt, squared-off front.</p></figure>
+        <figure style="margin:0"><div class="ph r11" style="background:#fff"><img src="assets/img/m_in_knife_hd.webp" alt="Hunting knife" loading="lazy" style="object-fit:contain"></div><h3 style="margin-top:14px"><span style="color:var(--acc);font-family:var(--mono);font-size:13px;margin-right:10px">03</span>Hunting knife</h3><p class="cap" style="margin-top:4px">One swept, chamfered edge.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:end"><div class="txt"><p class="kicker">Form</p><h2>Sketch, cut, hold, repeat.</h2></div><p class="lead" style="margin:0">Dozens of thumbnails, then the strongest cut in foam to judge mass and grip in the hand before any CAD.</p></div>
+      <div class="split" style="margin-top:32px;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+        <figure style="margin:0"><img src="assets/img/m_sketch_collage.webp" alt="Form thumbnail sketches" loading="lazy" style="width:100%;background:#fff"><figcaption class="cap"><i>05</i>Form thumbnails</figcaption></figure>
+        <figure style="margin:0"><div class="grid g2"><img src="assets/img/m_foam0r.webp" alt="Foam model" loading="lazy"><img src="assets/img/m_foam1r.webp" alt="Foam model" loading="lazy" style="margin-top:24px"><img src="assets/img/m_foam2r.webp" alt="Foam model" loading="lazy"><img src="assets/img/m_foam3r.webp" alt="Foam model" loading="lazy" style="margin-top:24px"></div><figcaption class="cap"><i>06</i>Foam models, standing upright</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:end"><div class="txt"><p class="kicker">Refinement</p><h2>The chosen form, in six views.</h2></div><p class="lead" style="margin:0">The foam winner was rebuilt in CAD, then tuned for a broad top, chamfered shoulders and a stance that reads heavy on the wall.</p></div>
+      <div class="views" style="margin-top:36px">
+        <figure><img src="assets/img/m_cad_iso_back.webp" alt="Iso back view" loading="lazy" style="width:clamp(116px,15.3vw,191px)">Iso back</figure>
+        <figure><img src="assets/img/m_cad_iso_front.webp" alt="Iso front view" loading="lazy" style="width:clamp(116px,15.3vw,191px)">Iso front</figure>
+        <figure><img src="assets/img/m_cad_front.webp" alt="Front view" loading="lazy" style="width:clamp(90px,11.8vw,148px)">Front</figure>
+        <figure><img src="assets/img/m_cad_side.webp" alt="Side view" loading="lazy" style="width:clamp(126px,16.5vw,207px)">Side</figure>
+        <figure><img src="assets/img/m_cad_top.webp" alt="Top view" loading="lazy" style="width:clamp(90px,11.8vw,148px)">Top</figure>
+        <figure><img src="assets/img/m_cad_bottom.webp" alt="Bottom view" loading="lazy" style="width:clamp(90px,11.8vw,148px)">Bottom</figure>
+      </div>
+      <p class="cap">All six views drawn at the same scale.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split rev">
+      <div class="txt">
+        <p class="kicker">CMF moodboard</p>
+        <h2>Then, its wardrobe.</h2>
+        <p class="lead">Helmets, fuel tanks, saddles and gloves gave six materials.</p>
+        <div class="grid g2" style="margin-top:28px;row-gap:18px">
+          <span class="sw"><i style="background:#0e0f11"></i><span>Piano black<br><span style="color:var(--mute)">helmet shell</span></span></span>
+          <span class="sw"><i style="background:linear-gradient(135deg,#fafafa,#9ea4a8 50%,#f3f3f3)"></i><span>Bright chrome<br><span style="color:var(--mute)">visor trim, tanks</span></span></span>
+          <span class="sw"><i style="background:#b8692d"></i><span>Saddle tan<br><span style="color:var(--mute)">jacket, boots</span></span></span>
+          <span class="sw"><i style="background:#4a2c1d"></i><span>Dark brown<br><span style="color:var(--mute)">riding glove</span></span></span>
+          <span class="sw"><i style="background:#b3201c"></i><span>Racing red<br><span style="color:var(--mute)">tank paint</span></span></span>
+          <span class="sw"><i style="background:#5b5a3a"></i><span>Olive drab<br><span style="color:var(--mute)">military tourer</span></span></span>
+        </div>
+      </div>
+      <figure style="margin:0"><div class="grid g3"><div class="ph r11"><img src="assets/img/m_mb_helmet_clean.webp" alt="Helmet" loading="lazy"></div><div class="ph r11"><img src="assets/img/m_mb_guzzi_clean.webp" alt="Classic motorcycle" loading="lazy"></div><div class="ph r11"><img src="assets/img/m_mb_glove_clean.webp" alt="Riding glove" loading="lazy"></div><div class="ph r11"><img src="assets/img/m_mb_red_clean.webp" alt="Red tank" loading="lazy"></div><div class="ph r11"><img src="assets/img/m_mb_boots_clean.webp" alt="Riding boots" loading="lazy"></div><div class="ph r11"><img src="assets/img/m_mb_olive_clean.webp" alt="Olive tourer" loading="lazy"></div></div><figcaption class="cap"><i>07</i>CMF moodboard: classic motorcycles and riding gear</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="split" style="align-items:end"><div class="txt"><p class="kicker">Colourways</p><h2>Six riders, one body.</h2></div><p class="lead" style="margin:0">Each colourway tested a different reading of the theme on the same form. Leather won: it is the material most tied to riding gear.</p></div>
+      <div class="cw" style="margin-top:36px">
+        <div><img src="assets/img/m_cwc_1.webp" alt="Snowline colourway" loading="lazy"><p class="n">01</p><p class="t">Snowline</p></div>
+        <div><img src="assets/img/m_cwc_2.webp" alt="Copper Ridge colourway" loading="lazy"><p class="n">02</p><p class="t">Copper Ridge</p></div>
+        <div><img src="assets/img/m_cwc_3.webp" alt="Italian Racer colourway" loading="lazy"><p class="n">03</p><p class="t">Italian Racer</p></div>
+        <div><img src="assets/img/m_cwc_4.webp" alt="Vintage Harley colourway" loading="lazy"><p class="n">04</p><p class="t">Vintage Harley</p></div>
+        <div><img src="assets/img/m_cwc_5.webp" alt="Brass Buckle colourway" loading="lazy"><p class="n">05</p><p class="t">Brass Buckle</p></div>
+        <div class="fin"><img src="assets/img/m_front_v2.webp" alt="Saddle Tan, the final colourway" loading="lazy"><p class="n">Final</p><p class="t">Saddle Tan</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Final CMF</p>
+      <h2>Leather on top, chrome at the edge, gloss below.</h2>
+      <p class="lead">The top panel was matched against real saddle-tan leather until its grain and colour read true. The same leather wraps the plug strap at the back.</p>
+      <div class="plate w" style="margin-top:28px"><img src="assets/fig/final-cmf.webp" alt="VapoMasc front and back with labelled materials" loading="lazy"></div>
+      <div class="parts"><div><b>Top panel</b><span>saddle-tan leather, in-mould texture</span></div><div><b>Vapour vent</b><span>X-slot, matte black</span></div><div><b>Chamfer band</b><span>bright chrome, all round</span></div><div><b>Slider</b><span>bright chrome</span></div><div><b>Body shell</b><span>piano black, high gloss</span></div><div><b>Refill</b><span>clear glass</span></div><div><b>Stitching</b><span>engraved, 2.4 × 0.75 mm</span></div><div><b>Plug strap</b><span>saddle-tan leather</span></div><div><b>Plug pins</b><span>polished chrome</span></div></div>
+    </div>
+  </section>
+
+  <section class="band dark" id="vapomasc-film" style="--acc:#d9772f">
+    <div class="wrap split rev">
+      <div class="txt"><p class="kicker">Film</p><h2>Exploded, turned, closed.</h2><p class="lead">A 50-second product film in Blender: hero, exploded view, a full turn, material close-ups and the plug side.</p></div>
+      <figure class="film" data-len="0:50"><div class="screen r169"><video src="assets/video/vapomasc-film.mp4" poster="assets/img/m_d0800.webp" muted loop playsinline preload="metadata"></video><span class="badge">Muted preview</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play with sound · 0:50</span></button></div></figure>
+    </div>
+  </section>
+
+  <section class="band" data-todo="wrap-up">
+    <div class="wrap">
+      <p class="kicker">Wrap-up</p>
+      <div class="wrapup">
+        <div><h3>Outcome</h3><p class="todo">To be added</p></div>
+        <div><h3>Next steps</h3><p class="todo">To be added</p></div>
+        <div><h3>What I learned</h3><p class="todo">To be added</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0"><div class="wrap next"><a href="#haath"><span>Previous</span><b>Haath</b></a><a href="#the-last-login"><span>Next</span><b>The Last Login</b></a></div></section>
+</main>
+
+<!-- ======================================================== THE LAST LOGIN -->
+<main data-view="the-last-login" hidden style="--acc:#e8a23a">
+  <section class="hero" style="background:#15131f">
+    <img class="hb" src="assets/img/l_hero_booth.webp" alt="The Last Login booth at HMI Horizon: Ren's desk, the CRT showing the title screen" style="object-position:38% 60%">
+    <div class="in">
+      <span class="tag">An eye-tracking narrative game</span>
+      <h1 class="mega" style="font-size:clamp(52px,10vw,170px)">THE LAST LOGIN</h1>
+      <div class="meta"><p><span>03 · HMI Horizon ’26 · Human–machine interaction</span>Unity 6 · Tobii Eye Tracker 5 · Rhino</p><a class="cta" href="#the-last-login-film"><i aria-hidden="true">▶</i>Watch the film · 2:18</a></div>
+    </div>
+  </section>
+
+  <section class="band night">
+    <div class="wrap">
+      <div class="split top">
+        <div class="txt">
+          <p class="kicker">The story</p>
+          <h2>A game you play with nothing but your eyes.</h2>
+          <p class="lead">Seven years after her brother Ren vanished in 1992, Chiro returns to the family’s dark house to find out what happened. The visitor plays her, seated at Ren’s desk in a booth, with a Tobii Eye Tracker 5 as the only controller.</p>
+          <dl class="facts"><div class="role"><dt>My role</dt><dd>Gameplay, story and player interaction, developed in Unity as part of a team effort</dd></div><div><dt>Team</dt><dd>6 members</dd></div><div><dt>Duration</dt><dd>Aug – Nov 2026 (4 months)</dd></div><div><dt>Stage</dt><dd>Exhibited at HMI Horizon ’26</dd></div></dl>
+        </div>
+        <div class="grid" style="grid-template-columns:minmax(0,3fr) minmax(0,7fr)">
+          <figure style="margin:0"><div class="ph r34"><img src="assets/img/l_booth_desk.webp" alt="The booth, built as Ren's desk around a CRT" loading="lazy"></div><figcaption class="cap"><i>01</i>The booth, built as Ren’s desk around a CRT</figcaption></figure>
+          <figure style="margin:0"><div class="ph" style="aspect-ratio:16/9"><img src="assets/img/l_x_ren_cli_room.webp" alt="Talking to Ren on his CRT" loading="lazy"></div><figcaption class="cap"><i>02</i>Talking to Ren on his CRT</figcaption></figure>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><p class="v">8<small>min</small></p><p>one visit, start to end</p></div>
+        <div class="stat"><p class="v">1<small>s</small></p><p>resting the eyes to act</p></div>
+        <div class="stat"><p class="v">0</p><p>keys or buttons</p></div>
+        <div class="stat"><p class="v">10</p><p>story steps, one ending</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:28px">
+        <div class="txt"><p class="kicker">Cut scenes · Play-through</p><h2>Two painted scenes frame the game.</h2></div>
+        <p class="lead" style="margin:0">The opening follows Chiro at 2:30 AM, from a hum down the hall to Ren’s empty room and his headset, still warm. Between the scenes, the play-through: one full visit of the game in a minute, played by gaze, sped up and silent. The closing finds her at Ren’s laptop, reading, typing a few last keystrokes, then closing it. Both scenes are subtitled.</p>
+      </div>
+      <figure class="film cs" data-len="1:48">
+        <div class="chips" role="tablist" aria-label="Cut scenes and play-through" style="margin:0 0 16px">
+          <button class="tab" role="tab" type="button" aria-selected="true" data-src="assets/video/lastlogin-opening.mp4" data-poster="assets/img/l_cs_open_poster.webp" data-len="1:48">Opening<span class="len"> · 1:48</span></button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-src="assets/video/lastlogin-highlights.mp4" data-poster="assets/img/lastlogin-highlights-poster.webp" data-len="1:07" data-ratio="r169" data-side="right" data-badge="No sound" data-play="Play from the start">Play-through<span class="len"> · 1:07</span></button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-src="assets/video/lastlogin-closing.mp4" data-poster="assets/img/l_cs_close_poster.webp" data-len="0:29">Closing<span class="len"> · 0:29</span></button>
+        </div>
+        <div class="screen r43" style="max-width:960px"><video src="assets/video/lastlogin-opening.mp4" poster="assets/img/l_cs_open_poster.webp" muted loop playsinline preload="metadata"></video><span class="badge">Muted preview</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play with sound · 1:48</span></button></div>
+        <div class="stills" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:960px">
+          <button type="button" data-t="20"><img src="assets/img/l_cs_s1.webp" alt="" loading="lazy" style="aspect-ratio:16/10"><span><b>0:20</b>The cat wakes her</span></button>
+          <button type="button" data-t="46"><img src="assets/img/l_cs_s2.webp" alt="" loading="lazy" style="aspect-ratio:16/10"><span><b>0:46</b>A light from Ren’s room</span></button>
+          <button type="button" data-t="69"><img src="assets/img/l_cs_s3.webp" alt="" loading="lazy" style="aspect-ratio:16/10"><span><b>1:09</b>Ren’s door</span></button>
+          <button type="button" data-t="86"><img src="assets/img/l_cs_s4.webp" alt="" loading="lazy" style="aspect-ratio:16/10"><span><b>1:26</b>His headset, still warm</span></button>
+        </div>
+        <div class="stills" data-for="1" hidden style="max-width:960px">
+          <button type="button" data-t="7"><img src="assets/img/l_hl_s1.webp" alt="" loading="lazy"><span><b>0:07</b>The fuse box, by gaze</span></button>
+          <button type="button" data-t="19"><img src="assets/img/l_hl_s2.webp" alt="" loading="lazy"><span><b>0:19</b>“He never left the house.”</span></button>
+          <button type="button" data-t="30"><img src="assets/img/l_hl_s3.webp" alt="" loading="lazy"><span><b>0:30</b>Ren’s drawing</span></button>
+          <button type="button" data-t="36"><img src="assets/img/l_hl_s4.webp" alt="" loading="lazy"><span><b>0:36</b>Ren answers</span></button>
+          <button type="button" data-t="51"><img src="assets/img/l_hl_s5.webp" alt="" loading="lazy"><span><b>0:51</b>Dad’s cable fits</span></button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">Problem</p>
+        <h2>Attention that is given, not grabbed.</h2>
+        <p class="lead">Screens pull at our eyes before we decide: a buzz, an autoplay, a flashing ad. We wanted an experience that works only when you choose to give it your attention.</p>
+        <div class="stats" style="margin-top:32px">
+          <div class="stat"><p class="v">50<small>%</small></p><p><b style="color:var(--ink);font-weight:500">A gap for older players.</b> Half of RECOGNeyes’ players aged 12+ did not enjoy it.</p></div>
+          <div class="stat"><p class="v">0.5<small>s</small></p><p><b style="color:var(--ink);font-weight:500">The Midas touch.</b> Looking and choosing look the same to a tracker. We use 1 s holds.</p></div>
+        </div>
+      </div>
+      <div class="grid">
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_ext_front_wide.webp" alt="The Sato house exterior" loading="lazy"></div><figcaption class="cap"><i>03</i>The Sato house, from a Rhino model, built in Unity 6</figcaption></figure>
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_int_ren_room_before_after.webp" alt="Ren's room before and after the painterly style pass" loading="lazy"></div><figcaption class="cap"><i>04</i>Painterly style pass, before / after</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Designing for the eyes</p>
+      <h2>Four rules that make gaze usable.</h2>
+      <div class="grid g4" style="margin-top:32px">
+        <div><p class="cap" style="margin:0"><i>Rule 01</i></p><h3>Hold to act</h3><p class="cap" style="margin-top:6px">Rest the eyes 1 s. A circle shrinks as you hold; slips under 0.25 s are forgiven.</p></div>
+        <div><p class="cap" style="margin:0"><i>Rule 02</i></p><h3>One thing shines</h3><p class="cap" style="margin-top:6px">Only the next task’s item gets a sweep of light.</p></div>
+        <div><p class="cap" style="margin:0"><i>Rule 03</i></p><h3>Help that escalates</h3><p class="cap" style="margin-top:6px">An arrow at 7 s, the view drifts at 12 s, done for you at 60 s.</p></div>
+        <div><p class="cap" style="margin:0"><i>Rule 04</i></p><h3>Reading never chooses</h3><p class="cap" style="margin-top:6px">Each reply has its own SAY pad, so reading never selects.</p></div>
+      </div>
+      <div class="grid g3" style="margin-top:36px">
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_ui_note_viewer_hover.webp" alt="Holding the gaze on Ren's note" loading="lazy"></div><figcaption class="cap"><i>05</i>Holding the gaze on Ren’s note</figcaption></figure>
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_tour_5b_light_under_rens_door.webp" alt="Light under Ren's door" loading="lazy"></div><figcaption class="cap"><i>06</i>One thing shines</figcaption></figure>
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_x_ren_talk.webp" alt="SAY pads in conversation" loading="lazy"></div><figcaption class="cap"><i>07</i>SAY pads</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0">
+    <div class="wrap">
+      <div class="split" style="align-items:end"><div class="txt"><p class="kicker">Puzzles</p><h2>Rest. Wipe. Carry.</h2></div><p class="lead" style="margin:0">Three verbs the eyes can perform. Each puzzle in the house is built from one of them.</p></div>
+      <div class="grid g3" style="margin-top:32px">
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_ui_fuse_puzzle_levers.webp" alt="Fuse box puzzle" loading="lazy"></div><h3 style="margin-top:14px">Rest to use</h3><p class="cap" style="margin-top:4px">The fuse box: rest on the fuse to push it home, then on each room’s lever to throw it.</p></figure>
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_ui_photo_dusty.webp" alt="Dusty family photo puzzle" loading="lazy"></div><h3 style="margin-top:14px">Wipe by looking</h3><p class="cap" style="margin-top:4px">The family photo: the gaze clears the dust where it rests, then you point out your brother.</p></figure>
+        <figure style="margin:0"><div class="ph r169"><img src="assets/img/l_ui_cable_panel.webp" alt="Cable panel puzzle" loading="lazy"></div><h3 style="margin-top:14px">Carry with the eyes</h3><p class="cap" style="margin-top:4px">The cable: take the plug with a look and carry it to the one port it fits.</p></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0">
+    <div class="wrap split">
+      <div class="txt">
+        <p class="kicker">Exhibition</p>
+        <h2>Ren’s desk, built for real.</h2>
+        <div class="rows" style="margin-top:28px"><div><span class="k">01</span><span><h3>Age changed how it read</h3><p>Younger visitors got gaze controls at once; older visitors needed a gentler start.</p></span></div><div><span class="k">02</span><span><h3>Looking isn’t choosing</h3><p>Separate reading from acting.</p></span></div><div><span class="k">03</span><span><h3>Test on the real hardware early</h3><p>The CRT and tracker changed the design in the final week.</p></span></div></div>
+      </div>
+      <div class="grid g2">
+        <figure style="margin:0;grid-column:1/-1"><div class="ph r169"><img src="assets/img/l_booth_play.webp" alt="A visitor at Ren's desk, playing with the eyes alone" loading="lazy"></div><figcaption class="cap"><i>08</i>A visitor at Ren’s desk, playing with the eyes alone · HMI Horizon ’26</figcaption></figure>
+        <div class="ph r43"><img src="assets/img/l_booth_crowd.webp" alt="Visitors at the booth" loading="lazy"></div>
+        <div class="ph r43"><img src="assets/img/l_team2.webp" alt="The team at the exhibition" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" id="the-last-login-film" style="padding-top:0">
+    <div class="wrap split rev">
+      <div class="txt"><p class="kicker">Film</p><h2>The project in 2:18.</h2><p class="lead">From the first test to the booth at HMI Horizon ’26: the team, the gaze rules and visitors playing with their eyes alone.</p></div>
+      <figure class="film" data-len="2:18"><div class="screen r169"><video src="assets/video/lastlogin-film.mp4" poster="assets/img/lastlogin-film-poster.webp" muted loop playsinline preload="metadata"></video><span class="badge">Muted preview</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play with sound · 2:18</span></button></div></figure>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0" data-todo="wrap-up">
+    <div class="wrap">
+      <p class="kicker">Wrap-up</p>
+      <div class="wrapup">
+        <div><h3>Outcome</h3><p class="todo">To be added</p></div>
+        <div><h3>Next steps</h3><p class="todo">To be added</p></div>
+        <div><h3>What I learned</h3><p class="todo">To be added</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band night" style="padding-top:0"><div class="wrap next"><a href="#vapomasc" style="background:transparent"><span>Previous</span><b>VapoMasc</b></a><a href="#black-pottery" style="background:transparent"><span>Next</span><b>Black Pottery Azamgarh</b></a></div></section>
+</main>
+
+<!-- ======================================================== BLACK POTTERY -->
+<main data-view="black-pottery" hidden style="--acc:#a8432a">
+  <section class="band clay" style="padding-top:clamp(28px,4vw,56px)">
+    <div class="wrap split">
+      <div class="txt">
+        <span class="tag" style="display:inline-block;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--hair)">Workstation, amalgam mixer + carving tools</span>
+        <h1 class="mega" style="font-size:clamp(56px,6.4vw,108px);margin:24px 0 8px">BLACK<br>POTTERY</h1>
+        <p style="font-family:var(--sans);font-weight:700;font-size:clamp(36px,4.4vw,64px);letter-spacing:-.035em;line-height:1">Azamgarh</p>
+        <div class="meta" style="margin-top:36px"><p><span style="color:var(--mute);opacity:1">04 · Ergonomics</span>RULA · REBA · Pugh matrix · Rhino</p><a class="cta" href="#black-pottery-film"><i aria-hidden="true">▶</i>Field video · 3:35</a></div>
+      </div>
+      <div class="ph" style="aspect-ratio:824/874"><img src="assets/img/a_pottery_ganesha.webp" alt="Black pottery Ganesha with silver inlay"></div>
+    </div>
+  </section>
+
+  <section class="band clay" style="padding-top:0">
+    <div class="wrap">
+      <div class="split top">
+        <div class="txt">
+          <p class="kicker">Context</p>
+          <h2>Silver lines on black clay, made bent double.</h2>
+          <p class="lead">Nizamabad, in Azamgarh (UP), is the GI-tagged home of black pottery. Pots are smoke-fired black, engraved by hand, and the lines are filled with a silvery <b>zinc–mercury–lead amalgam</b>. We audited the craft as a work system: posture, tools, workstation and toxic-metal exposure.</p>
+          <dl class="facts"><div class="role"><dt>My role</dt><dd>Interviews with artisans in Azamgarh, and designing the interventions from the Pugh matrices</dd></div><div><dt>Team</dt><dd>3 members</dd></div><div><dt>Duration</dt><dd>Aug – Nov 2026 (4 months)</dd></div><div><dt>Stage</dt><dd>Concept designs</dd></div></dl>
+        </div>
+        <div class="grid" style="grid-template-columns:minmax(0,1.34fr) minmax(0,1fr) minmax(0,1fr)">
+          <figure style="margin:0"><div class="ph" style="aspect-ratio:1493/2000"><img src="assets/img/a_carving_artisan.webp" alt="Carving the motif with a steel needle" loading="lazy"></div><figcaption class="cap"><i>01</i>Carving the motif with a steel needle</figcaption></figure>
+          <figure style="margin:0"><div class="ph" style="aspect-ratio:1116/2000"><img src="assets/img/a_p28_mix.webp" alt="Mixing mercury and foil in the palm" loading="lazy"></div><figcaption class="cap"><i>02</i>Mixing mercury and foil in the palm</figcaption></figure>
+          <figure style="margin:0"><div class="ph" style="aspect-ratio:1116/2000"><img src="assets/img/a_p28_rub.webp" alt="Rubbing the amalgam into the engraved lines" loading="lazy"></div><figcaption class="cap"><i>03</i>Rubbing the amalgam into the engraved lines</figcaption></figure>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><p class="v">23</p><p>artisans screened, with body pain maps</p></div>
+        <div class="stat"><p class="v">9<small>h</small></p><p>median working day (3.5–14 h)</p></div>
+        <div class="stat"><p class="v">74<small>%</small></p><p>report lower-back pain (17 of 23)</p></div>
+        <div class="stat"><p class="v">11<small>/11</small></p><p>touch the amalgam with bare hands</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band clay" style="padding-top:0">
+    <div class="wrap split top">
+      <div class="txt">
+        <p class="kicker">Research</p>
+        <h2>Where it hurts.</h2>
+        <p class="lead">Workers reporting ache or pain, n = 23. RULA + REBA, 23 screening sheets, 23 pain maps, 11 metal-exposure forms, interviews in Hindi.</p>
+        <div class="bars" style="margin-top:26px">
+          <div><span>Lower back</span><span class="t"><b style="width:73.9%"></b></span><span class="v">73.9%</span></div>
+          <div><span>Neck</span><span class="t"><b style="width:52.2%"></b></span><span class="v">52.2%</span></div>
+          <div><span>Knees</span><span class="t"><b style="width:43.5%"></b></span><span class="v">43.5%</span></div>
+          <div><span>Ankles / feet</span><span class="t"><b style="width:39.1%"></b></span><span class="v">39.1%</span></div>
+          <div><span>Shoulders</span><span class="t"><b style="width:34.8%"></b></span><span class="v">34.8%</span></div>
+          <div><span>Upper back</span><span class="t"><b style="width:26.1%"></b></span><span class="v">26.1%</span></div>
+          <div><span>Wrists / hands</span><span class="t"><b style="width:13%"></b></span><span class="v">13.0%</span></div>
+        </div>
+      </div>
+      <div class="qlist">
+        <div><p class="quote">“It looks like 100, but the work is done 200 times.”</p><p class="who">Artisan · “Dikhte toh 100 hi dikhta hai…”</p></div>
+        <div><p class="quote">“With gloves we can’t feel how much pressure we are applying.”</p><p class="who">Artisan · “Gloves lagayenge toh… feeling nahi aayegi.”</p></div>
+        <div><p class="quote">“Always making designs with the head hanging like this; the neck grows heavy.”</p><p class="who">Artisan · “Hamesha aise sir ko latka ke…”</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap split top">
+      <div class="txt">
+        <p class="kicker">Define</p>
+        <h2>Three problems, one posture.</h2>
+        <div class="rows" style="margin-top:28px"><div><span class="k">01</span><span><h3>Toxic skin exposure</h3><p>The amalgam is rubbed in bare-handed: artisans need to feel the pressure, and gloves tear.</p></span></div><div><span class="k">02</span><span><h3>Postural strain</h3><p>Unsupported floor-sitting and repetitive carving load the neck, lower back and wrists.</p></span></div><div><span class="k">03</span><span><h3>Workstation inefficiency</h3><p>Cramped floor-level set-ups force hundreds of awkward reaches a day.</p></span></div></div>
+      </div>
+      <div>
+        <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;background:#fff;border-radius:6px">
+          <img src="assets/img/a_p30_bottle.webp" alt="Bottle of purified mercury" loading="lazy">
+          <div class="ph" style="aspect-ratio:1.6"><img src="assets/img/a_p30_plate.webp" alt="Mercury and foil on a household plate" loading="lazy"></div>
+        </div>
+        <p class="cap"><i>04</i>Mercury and foil, mixed on a household plate</p>
+        <div style="display:flex;gap:24px;align-items:flex-end;margin-top:24px;background:#fff;border-radius:6px;padding:12px"><img src="assets/img/a_p30_needles.webp" alt="Steel needles and an old pen refill, taped for grip" loading="lazy" style="width:min(300px,55%)"><p class="cap" style="margin:0;color:#77776f"><i>05</i>Today’s tools: steel needles and an old pen refill, taped for grip</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" style="padding-top:0">
+    <div class="wrap">
+      <div class="split rev">
+      <div class="txt">
+        <p class="kicker">Workstation</p>
+        <h2>Four ways to sit at the pot.</h2>
+        <p class="lead">Each concept raises and tilts the carving zone toward the eyes, supports the lower back, and holds the pot in a fixture instead of the other hand.</p>
+        <p class="label">Pugh score / 220</p>
+        <div class="bars"><div><span>W2 Bench</span><span class="t"><b style="width:78.6%"></b></span><span class="v">173</span></div><div><span>W3 Stand</span><span class="t"><b style="width:75.9%;opacity:.6"></b></span><span class="v">167</span></div><div><span>W4 Swivel</span><span class="t"><b style="width:70.9%;opacity:.45"></b></span><span class="v">156</span></div><div><span>W1 Platform</span><span class="t"><b style="width:70%;opacity:.35"></b></span><span class="v">154</span></div><div class="today"><span>Today</span><span class="t"><b style="width:48.2%"></b></span><span class="v">106</span></div></div>
+        <p class="cap">Heights set for the 5th-percentile woman to the 95th-percentile man.</p>
+      </div>
+      <div class="grid g2">
+        <figure style="margin:0"><img src="assets/img/a_w1r.webp" alt="W1 floor platform with tilt cradle" loading="lazy" style="width:100%"><figcaption class="cap"><i>W1</i>Floor platform + tilt cradle</figcaption></figure>
+        <figure style="margin:0"><img src="assets/img/a_w2r.webp" alt="W2 seated carving bench" loading="lazy" style="width:100%"><figcaption class="cap"><i>W2</i><b style="color:var(--ink);font-weight:500">Seated carving bench, ranked first</b></figcaption></figure>
+        <figure style="margin:0"><img src="assets/img/a_w3r.webp" alt="W3 portable pot stand" loading="lazy" style="width:100%"><figcaption class="cap"><i>W3</i>Portable pot stand</figcaption></figure>
+        <figure style="margin:0"><img src="assets/img/a_w4r.webp" alt="W4 elevated swivel chair with stacker" loading="lazy" style="width:100%"><figcaption class="cap"><i>W4</i>Elevated swivel chair + stacker</figcaption></figure>
+      </div>
+      </div>
+      <figure style="margin:0"><a class="pugh" href="assets/img/a_pugh_workstation.webp" target="_blank" rel="noopener" aria-label="Open the full-size matrix"><img src="assets/img/a_pugh_workstation.webp" alt="Pugh matrix for the seating workstation: twelve weighted criteria scored for today’s seating and W1 to W4. W2 ranks first at 173 of 220." loading="lazy" width="2560" height="1787"></a><figcaption class="cap"><i>06</i>Workstation Pugh matrix: 12 criteria weighted 2–5, each concept scored 1–5 against today’s seating as the datum. First-pass team scores, to be re-scored with artisans. <a href="assets/img/a_pugh_workstation.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band white" style="padding-top:0">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <p class="kicker">Amalgam mixer</p>
+          <h2>Take the hands out of the mix.</h2>
+          <p class="lead">Today the foil is torn by hand, liquid mercury is poured into the palm, and the two are rubbed together on a plate until they turn grey. Three iterations later, <b>I3</b> pairs a dicer that cuts the foil into 5 mm squares with one palm press and a press-spin mixer that grinds it into the mercury inside a sealed, clear chamber, so the silver-to-grey check stays in sight.</p>
+          <p class="label">Pugh score / 175</p>
+          <div class="bars"><div><span>I3 Dicer + mixer</span><span class="t"><b style="width:85.7%"></b></span><span class="v">150</span></div><div><span>I1 Crank box</span><span class="t"><b style="width:66.3%;opacity:.5"></b></span><span class="v">116</span></div><div><span>I2 Hopper stack</span><span class="t"><b style="width:64%;opacity:.4"></b></span><span class="v">112</span></div><div class="today"><span>Today</span><span class="t"><b style="width:48%"></b></span><span class="v">84</span></div></div>
+        </div>
+        <figure style="margin:0"><img src="assets/img/a_mix_hero.webp" alt="I3 press-spin mixer and dicer sharing one drawer tray" loading="lazy" style="width:100%"><figcaption class="cap"><i>07</i>I3: press-spin mixer (left) and dicer (right) share one stainless-steel drawer tray</figcaption></figure>
+      </div>
+      <figure style="margin:0"><a class="pugh" href="assets/img/a_pugh_mixer.webp" target="_blank" rel="noopener" aria-label="Open the full-size matrix"><img src="assets/img/a_pugh_mixer.webp" alt="Pugh matrix for amalgam mixing: eleven weighted criteria scored for the current by-hand method and I1 to I3. I3 ranks first at 150 of 175." loading="lazy" width="2560" height="1560"></a><figcaption class="cap"><i>08</i>Mixer Pugh matrix: 11 criteria weighted 2–5, each iteration scored 1–5 against mixing by hand as the datum. First-pass team scores, to be re-scored with artisans. <a href="assets/img/a_pugh_mixer.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+      <p class="label" style="margin-top:48px">Use sequence · the foil, mercury and powder never touch the skin</p>
+      <div class="steps" style="margin-top:16px">
+        <div><img src="assets/img/a_mix_s1.webp" alt="" loading="lazy"><h3><span>01</span>Dice</h3><p>One palm press cuts the foil into 5 mm squares.</p></div>
+        <div><img src="assets/img/a_mix_s2.webp" alt="" loading="lazy"><h3><span>02</span>Pull the drawer</h3><p>The steel tray comes out by its D-handle, in a hook grip.</p></div>
+        <div><img src="assets/img/a_mix_s3.webp" alt="" loading="lazy"><h3><span>03</span>Slide in, seal</h3><p>The tray slides into the mixer; lever up seals the chamber.</p></div>
+        <div><img src="assets/img/a_mix_s4.webp" alt="" loading="lazy"><h3><span>04</span>Dose mercury</h3><p>A syringe doses it through the 35° port, never the palm.</p></div>
+        <div><img src="assets/img/a_mix_s5.webp" alt="" loading="lazy"><h3><span>05</span>Press until grey</h3><p>The palm knob spins the muller; the colour change stays visible.</p></div>
+        <div><img src="assets/img/a_mix_s6.webp" alt="" loading="lazy"><h3><span>06</span>Release, carry</h3><p>Lever down, tray out, straight on to the applicator.</p></div>
+      </div>
+      <p class="label" style="margin-top:48px">Use sequence, animated</p>
+      <figure class="film right" data-len="0:36" style="margin-top:16px"><div class="screen r169"><video src="assets/video/pottery-mixer.mp4" poster="assets/img/pottery-mixer-poster.webp" muted loop playsinline preload="metadata" aria-label="Animation of the amalgam mixer's six use steps, from dicing to carrying the tray to the applicator"></video><span class="badge">No sound</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play from the start · 0:36</span></button></div></figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+      <div class="txt">
+        <p class="kicker">Tool handles</p>
+        <h2>Bend the tool, not the wrist.</h2>
+        <p class="lead">Four handles for the carving stylus, each sized for a precision tripod grip and screened in a weighted Pugh matrix against today’s taped needle.</p>
+        <p class="label">Pugh score / 230</p>
+        <div class="bars"><div><span>P3</span><span class="t"><b style="width:79.6%"></b></span><span class="v">183</span></div><div><span>P4</span><span class="t"><b style="width:79.1%;opacity:.6"></b></span><span class="v">182</span></div><div><span>P1</span><span class="t"><b style="width:75.7%;opacity:.5"></b></span><span class="v">174</span></div><div><span>P2</span><span class="t"><b style="width:65.2%;opacity:.4"></b></span><span class="v">150</span></div><div class="today"><span>Today</span><span class="t"><b style="width:52.2%"></b></span><span class="v">120</span></div></div>
+      </div>
+      <figure style="margin:0">
+        <div class="ph r169" style="background:#c9cbcc"><img src="assets/img/a_tools_p1p4.webp" alt="Four carving tool handle concepts" loading="lazy"></div>
+        <figcaption class="cap"><i>09</i>P1–P4 handle concepts, rendered from the print-ready CAD</figcaption>
+        <div class="grid g4" style="margin-top:18px;font-size:14px;color:var(--ink2)"><div><b style="color:var(--ink)">P1</b> Tri-lobe sleeve<br>18.0 g</div><div><b style="color:var(--ink)">P2</b> Palm-rest graver<br>60.5 g</div><div><b style="color:var(--acc)">P3</b> Angled modular<br>21.5 g · 15° tip</div><div><b style="color:var(--ink)">P4</b> Curved beak<br>26.9 g · 32° beak</div></div>
+      </figure>
+      </div>
+      <figure style="margin:0"><a class="pugh" href="assets/img/a_pugh_tools.webp" target="_blank" rel="noopener" aria-label="Open the full-size matrix"><img src="assets/img/a_pugh_tools.webp" alt="Pugh matrix for the carving tool: twelve weighted criteria scored for today’s taped needles and P1 to P5. P3 ranks first at 183 of 230." loading="lazy" width="2560" height="1787"></a><figcaption class="cap"><i>10</i>Tool handle Pugh matrix: 12 criteria weighted 2–5, each handle scored 1–5 against today’s taped needles as the datum. It also scores P5, a rotary engraver, at 128. First-pass team scores, to be re-scored with artisans. <a href="assets/img/a_pugh_tools.webp" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band dark" id="black-pottery-film" style="--acc:#c85a3a">
+    <div class="wrap split rev">
+      <div class="txt"><p class="kicker">Field video</p><h2>The craft, start to finish.</h2><p class="lead">From soaking the clay to the wheel, drying, carving, smoke firing and the silver inlay, filmed in the Nizamabad workshops.</p></div>
+      <figure class="film" data-len="3:35"><div class="screen r43"><video src="assets/video/pottery-field.mp4" poster="assets/img/pottery-field-poster.webp" muted loop playsinline preload="metadata"></video><span class="badge">Muted preview</span><button class="sound" type="button"><i aria-hidden="true">▶</i><span>Play with sound · 3:35</span></button></div></figure>
+    </div>
+  </section>
+
+  <section class="band" data-todo="wrap-up">
+    <div class="wrap">
+      <p class="kicker">Wrap-up</p>
+      <div class="wrapup">
+        <div><h3>Outcome</h3><p class="todo">To be added</p></div>
+        <div><h3>Next steps</h3><p class="todo">To be added</p></div>
+        <div><h3>What I learned</h3><p class="todo">To be added</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0"><div class="wrap next"><a href="#the-last-login"><span>Previous</span><b>The Last Login</b></a><a href="#haath"><span>Next</span><b>Haath</b></a></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Aakash Singh · Product, CMF and interaction design · M.Des, IIT Kanpur</span>
+    <span><a href="mailto:aakash092003@gmail.com">aakash092003@gmail.com</a> · <a href="https://www.behance.net/aakashsingh146">Behance</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- films: muted preview while on screen, full playback with sound on request ---------------- */
+  const films = [...document.querySelectorAll('.film')];
+  const visibleFilms = new Set();
+  const ambient = f => {
+    const v = f.querySelector('video'); f.classList.remove('on');
+    v.muted = true; v.loop = true; v.controls = false;
+    if (visibleFilms.has(f) && !reduce && !f.closest('[hidden]')) v.play().catch(() => {});
+  };
+  const withSound = (f, t) => {
+    const v = f.querySelector('video'); f.classList.add('on');
+    v.loop = false; v.controls = true; v.muted = false; v.currentTime = t || 0;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  };
+  const filmObs = new IntersectionObserver(es => {
+    for (const en of es) {
+      const f = en.target, v = f.querySelector('video');
+      if (en.isIntersecting) { visibleFilms.add(f); if (!f.classList.contains('on') && !reduce) v.play().catch(() => {}); }
+      else { visibleFilms.delete(f); if (!f.classList.contains('on')) v.pause(); }
+    }
+  }, { threshold: 0.45 });
+  films.forEach(f => {
+    const v = f.querySelector('video');
+    filmObs.observe(f);
+    f.querySelector('.sound').addEventListener('click', () => withSound(f, 0));
+    f.querySelectorAll('.stills button').forEach(b => b.addEventListener('click', () => { withSound(f, +b.dataset.t); f.querySelector('.screen').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }));
+    v.addEventListener('ended', () => { if (f.classList.contains('on')) { v.currentTime = 0; ambient(f); } });
+    const tabs = [...f.querySelectorAll('.tab')];
+    const scr = f.querySelector('.screen'), badge = f.querySelector('.badge');
+    const ratio0 = ['r43', 'r169'].find(c => scr.classList.contains(c)), badge0 = badge.textContent;
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      tabs.forEach(o => o.setAttribute('aria-selected', String(o === t)));
+      v.poster = t.dataset.poster; v.src = t.dataset.src;
+      scr.classList.remove('r43', 'r169'); scr.classList.add(t.dataset.ratio || ratio0);
+      f.classList.toggle('right', t.dataset.side === 'right');
+      badge.textContent = t.dataset.badge || badge0;
+      f.querySelector('.sound span').textContent = (t.dataset.play || 'Play with sound') + ' · ' + t.dataset.len;
+      f.querySelectorAll('.stills').forEach(st => st.hidden = (st.dataset.for || '0') !== String(i));
+      ambient(f);
+    }));
+  });
+
+  /* ---------------- drag-to-turn turntables ---------------- */
+  const spins = [];
+  function makeSpin(el) {
+    // Grid mode (data-grid="72", data-tilts="-90,…,90"): files e<row>_s<sheet>.webp, each sheet holding data-per frames in data-cols columns.
+    // Single mode (data-n): one turn, files <base><nn>.webp.
+    const grid = +el.dataset.grid || 0, N = grid || +el.dataset.n, STEP = 360 / N;
+    const tilts = el.dataset.tilts ? el.dataset.tilts.split(',').map(Number) : [0], R = tilts.length;
+    const PER = grid ? (+el.dataset.per || 1) : 1, COLS = grid ? (+el.dataset.cols || 1) : 1, S = Math.ceil(N / PER);
+    const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+    const hint = el.querySelector('.hint'), load = el.querySelector('.load');
+    const dial = document.getElementById(el.dataset.dial), out = dial && dial.parentElement.querySelector('output');
+    const vdial = el.dataset.vdial ? document.getElementById(el.dataset.vdial) : null, vbox = vdial && vdial.closest('.vdial'), vout = vbox && vbox.querySelector('output');
+    const sheets = Array.from({ length: R }, () => new Array(S));
+    let started = false, inflight = 0, pos = +el.dataset.a0 || 0, row = +el.dataset.row || 0, rowF = row, vel = 0, auto = !reduce, dragging = false, lastX = 0, lastY = 0, lastT = 0, onScreen = false;
+    const idx = () => ((Math.round(pos) % N) + N) % N;
+    const pad = n => String(n).padStart(2, '0');
+    const src = (r, s) => grid ? el.dataset.base + 'e' + pad(r) + '_s' + s + '.webp' : el.dataset.base + pad(s) + '.webp';
+    const ok = im => im && im.complete && im.naturalWidth && im.dataset.ready;
+    const ready = (r, i) => ok(sheets[r][Math.floor(i / PER)]);
+    function frame(r, i) {
+      const im = sheets[r][Math.floor(i / PER)], k = i % PER;
+      if (PER === 1) return [im, 0, 0, im.naturalWidth, im.naturalHeight];
+      const fw = im.naturalWidth / COLS, fh = im.naturalHeight / Math.ceil(PER / COLS);
+      return [im, (k % COLS) * fw, Math.floor(k / COLS) * fh, fw, fh];
+    }
+    let resv = 0; // canvas px kept clear for the Tilt slider (data-reserve): the frame is fitted to the left of it
+    const size = () => {
+      const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+      resv = vbox && el.dataset.reserve != null ? Math.max(0, r.right - vbox.getBoundingClientRect().left + 4) * d : 0;
+      draw();
+    };
+    function pick() {
+      const i = idx(); if (ready(row, i)) return frame(row, i);
+      for (let d = 1; d < R; d++) for (const r of [row - d, row + d]) if (r >= 0 && r < R && ready(r, i)) return frame(r, i);
+      for (let k = 1; k < N; k++) for (const j of [(i + k) % N, (i - k + N) % N]) if (ready(row, j)) return frame(row, j);
+      return null;
+    }
+    function draw() {
+      const f = pick();
+      if (f) {
+        const aw = Math.max(cv.width * 0.6, cv.width - resv), [img, sx, sy, sw, sh] = f, s = Math.min(aw / sw, cv.height / sh), w = sw * s, h = sh * s;
+        ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, sx, sy, sw, sh, (aw - w) / 2, (cv.height - h) / 2, w, h);
+      }
+      const a = Math.round(idx() * STEP);
+      if (dial) { dial.value = a; out.textContent = a + '°'; dial.parentElement.style.setProperty('--p', (a - dial.min) / (dial.max - dial.min)); }
+      if (vdial) { vdial.value = tilts[row]; vout.textContent = tilts[row] + '°'; }
+    }
+    function status() {
+      const have = sheets[row].filter(ok).length;
+      load.textContent = 'Loading the turntable · ' + Math.min(N, have * PER) + ' of ' + N; load.hidden = have >= S;
+    }
+    function next() { // current tilt first (nearest angle first), then the other tilts outward
+      const s0 = Math.floor(idx() / PER);
+      for (let d = 0; d < R; d++) for (const r of d ? [row - d, row + d] : [row]) {
+        if (r < 0 || r >= R) continue;
+        for (let k = 0; k <= S / 2; k++) for (const s of [(s0 + k) % S, (s0 - k + S) % S]) if (!sheets[r][s]) return [r, s];
+      }
+      return null;
+    }
+    function pump() {
+      if (!started) return;
+      while (inflight < (grid ? 4 : 6)) {
+        const n = next(); if (!n) return;
+        const [r, s] = n, im = new Image(); im.decoding = 'async'; sheets[r][s] = im; inflight++;
+        const done = () => { im.dataset.ready = '1'; inflight--; if (r === row) status(); draw(); pump(); };
+        im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(done);
+        im.onerror = () => { inflight--; pump(); };
+        im.src = src(r, s);
+      }
+    }
+    function start() { if (started) return; started = true; status(); pump(); }
+    const setRow = r => { r = Math.max(0, Math.min(R - 1, r)); if (r !== row) { row = r; status(); pump(); } draw(); };
+    const touched = () => { hint.style.opacity = '0'; auto = false; };
+    // With more than one tilt, a one-finger drag turns (sideways) and tilts (up/down) like the mouse, so the page is not
+    // scrolled from inside the viewer; two fingers still pan and zoom the page (touch-action: pinch-zoom).
+    if (R > 1) el.style.touchAction = 'pinch-zoom';
+    let pid = null;
+    el.addEventListener('pointerdown', e => {
+      if (dragging) { if (e.pointerId !== pid) up({ pointerId: pid }); return; } // a second finger: leave the gesture to the browser
+      dragging = true; pid = e.pointerId; lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); vel = 0; rowF = row; el.setPointerCapture(e.pointerId); el.classList.add('drag'); touched();
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== pid) return;
+      const now = performance.now(), d = -(e.clientX - lastX) / el.clientWidth * N * 0.9; pos += d; vel = d / Math.max(16, now - lastT) * 16;
+      if (R > 1) { rowF = Math.max(0, Math.min(R - 1, rowF + (e.clientY - lastY) / el.clientHeight * R * 0.9)); setRow(Math.round(rowF)); }
+      lastX = e.clientX; lastY = e.clientY; lastT = now; draw();
+    });
+    const up = e => { if (!dragging || e.pointerId !== pid) return; dragging = false; pid = null; el.classList.remove('drag'); try { el.releasePointerCapture(e.pointerId); } catch (_) {} };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); touched(); vel = 0; pos += e.key === 'ArrowRight' ? -1 : 1; draw(); }
+      else if (R > 1 && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); touched(); setRow(row + (e.key === 'ArrowUp' ? 1 : -1)); }
+    });
+    if (dial) dial.addEventListener('input', () => { touched(); vel = 0; pos = Math.round(dial.value / STEP); draw(); });
+    if (vdial) {
+      vdial.addEventListener('input', () => { touched(); vel = 0; let b = 0; tilts.forEach((t, k) => { if (Math.abs(t - vdial.value) < Math.abs(tilts[b] - vdial.value)) b = k; }); setRow(b); });
+      // The range is a horizontal input turned upright with CSS, which a finger cannot drag (the page scrolls instead), so the
+      // track takes the pointer itself: tap or drag anywhere on it, mouse or finger; the keys still go to the input.
+      const tr = vdial.parentElement, fit = () => { vdial.style.width = tr.clientHeight + 'px'; };
+      const tmin = +vdial.min, tmax = +vdial.max, tstep = +vdial.step || 1; let tp = null;
+      const fromY = y => {
+        const r = tr.getBoundingClientRect(), pad = 11; // half the thumb, so the ends match where the thumb sits
+        const f = Math.max(0, Math.min(1, 1 - (y - r.top - pad) / Math.max(1, r.height - 2 * pad)));
+        const v = Math.round((tmin + f * (tmax - tmin)) / tstep) * tstep;
+        if (+vdial.value !== v) { vdial.value = v; vdial.dispatchEvent(new Event('input', { bubbles: true })); }
+      };
+      tr.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); tp = e.pointerId; tr.setPointerCapture(tp); fromY(e.clientY); });
+      tr.addEventListener('pointermove', e => { if (e.pointerId === tp) fromY(e.clientY); });
+      const tend = e => { if (e.pointerId === tp) tp = null; };
+      tr.addEventListener('pointerup', tend); tr.addEventListener('pointercancel', tend);
+      new ResizeObserver(fit).observe(tr); fit();
+    }
+    if (R > 1) hint.innerHTML = '<span>⟷ Drag to turn</span><span>↕ drag to tilt</span>';
+    const sizeObs = new ResizeObserver(size); sizeObs.observe(el);
+    const seeObs = new IntersectionObserver(es => { for (const en of es) { onScreen = en.isIntersecting; if (onScreen) start(); } }, { rootMargin: '300px' });
+    seeObs.observe(el);
+    return { tick(dt) {
+      if (!onScreen || el.closest('[hidden]')) return;
+      if (!dragging && Math.abs(vel) > 0.02) { pos += vel * dt / 16; vel *= 0.94; draw(); }
+      else if (!dragging && auto) { pos += dt / 1000 * (N / 10); draw(); }
+    } };
+  }
+  document.querySelectorAll('.spin').forEach(el => spins.push(makeSpin(el)));
+  let prev = performance.now();
+  const loop = now => { const dt = Math.min(64, now - prev); prev = now; spins.forEach(s => s.tick(dt)); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+
+  /* ---------------- views, routed on the hash ---------------- */
+  const views = [...document.querySelectorAll('main[data-view]')];
+  const navLinks = [...document.querySelectorAll('[data-nav]')];
+  const routes = { home: ['home', null], about: ['home', 'sec-about'], work: ['home', 'sec-work'], haath: ['haath', null], 'haath-film': ['haath', 'haath-film'], vapomasc: ['vapomasc', null], 'vapomasc-film': ['vapomasc', 'vapomasc-film'], 'the-last-login': ['the-last-login', null], 'the-last-login-film': ['the-last-login', 'the-last-login-film'], 'black-pottery': ['black-pottery', null], 'black-pottery-film': ['black-pottery', 'black-pottery-film'] };
+  const homeLoop = document.getElementById('home-loop');
+  function route() {
+    const key = (location.hash || '#home').slice(1), [view, target] = routes[key] || routes.home;
+    views.forEach(v => {
+      const show = v.dataset.view === view;
+      if (!show && !v.hidden) v.querySelectorAll('video').forEach(x => x.pause());
+      v.hidden = !show;
+    });
+    navLinks.forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (key === 'about' ? 'about' : view)));
+    navLinks.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
+    if (view === 'home' && !reduce) homeLoop.play().catch(() => {}); else homeLoop.pause();
+    const acc = { home: '#e2551b', haath: '#b4653f', vapomasc: '#c2611f', 'the-last-login': '#e8a23a', 'black-pottery': '#a8432a' }[view];
+    document.documentElement.style.setProperty('--acc', acc);
+    document.title = view === 'home' ? 'Aakash Singh Portfolio' : document.querySelector(`[data-nav="${view}"]`).textContent + ' · Aakash Singh';
+    requestAnimationFrame(() => { if (target) document.getElementById(target).scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); });
+  }
+  addEventListener('hashchange', route);
+  route();
+  if (reduce) homeLoop.removeAttribute('autoplay');
+}
+</script>
+</body>
+</html>
